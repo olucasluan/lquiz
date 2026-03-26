@@ -1,66 +1,107 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main
+      className="animate-fade-in"
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'linear-gradient(to bottom right, var(--color-background), var(--color-surface))',
+        padding: 'var(--space-8)',
+        textAlign: 'center',
+      }}
+    >
+      <div
+        className="animate-scale-in"
+        style={{
+          background: 'var(--color-surface-elevated)',
+          padding: 'var(--space-12)',
+          borderRadius: 'var(--radius-lg)',
+          boxShadow: 'var(--shadow-lg)',
+          border: '1px solid var(--color-border)',
+          maxWidth: '800px',
+          width: '100%',
+        }}
+      >
+        <h1
+          className="animate-slide-up"
+          style={{
+            fontSize: 'var(--text-5xl)',
+            fontWeight: 800,
+            marginBottom: 'var(--space-4)',
+            background: 'linear-gradient(90deg, var(--color-primary), var(--color-secondary))',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}
+        >
+          LQuiz
+        </h1>
+        <p
+          className="animate-slide-up"
+          style={{
+            fontSize: 'var(--text-xl)',
+            color: 'var(--color-text-muted)',
+            marginBottom: 'var(--space-10)',
+            animationDelay: '0.1s',
+            lineHeight: 'var(--leading-relaxed)',
+          }}
+        >
+          A plataforma premium para criação de Quizzes de alta conversão.
+          Melhor que Inlead. Desenvolvida para captação máxima de leads.
+        </p>
+
+        <div
+          className="animate-slide-up"
+          style={{
+            display: 'flex',
+            gap: 'var(--space-4)',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            animationDelay: '0.2s',
+          }}
+        >
+          <Link
+            href="/dashboard"
+            className="hover-lift active-press"
+            style={{
+              background: 'var(--color-primary)',
+              color: 'var(--color-text-inverse)',
+              padding: 'var(--space-3) var(--space-8)',
+              borderRadius: 'var(--radius-full)',
+              fontWeight: 600,
+              fontSize: 'var(--text-lg)',
+              boxShadow: 'var(--shadow-md)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--space-2)',
+            }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            📊 Acessar Dashboard
+          </Link>
+          <Link
+            href="/builder"
+            className="hover-lift active-press"
+            style={{
+              background: 'transparent',
+              color: 'var(--color-primary)',
+              border: '2px solid var(--color-primary)',
+              padding: 'var(--space-3) var(--space-8)',
+              borderRadius: 'var(--radius-full)',
+              fontWeight: 600,
+              fontSize: 'var(--text-lg)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--space-2)',
+            }}
           >
-            Documentation
-          </a>
+            🛠️ Criar Quiz IA
+          </Link>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

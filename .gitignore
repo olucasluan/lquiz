@@ -36,6 +36,18 @@ yarn-error.log*
 # vercel
 .vercel
 
+# IDE / Agent configs
+.cursor/
+.codex/
+.claude/
+.gemini/
+
+# AIOX core (large, not needed in repo)
+.aiox-core/
+
+# Antigravity skills (local only)
+.antigravity/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
